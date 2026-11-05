@@ -10,6 +10,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 
 option(BUILD_EXECUTABLES "Build the Open3D-backed command-line executables" ON)
+option(BUILD_CACHE_EXPORTER "Build the website cache exporter" OFF)
 option(BUILD_PYTHON_MODULE "Build the nanobind Python extension" OFF)
 
 include(FetchContent)
@@ -31,8 +32,11 @@ add_subdirectory(common)
 add_subdirectory(segmentation)
 add_subdirectory(registration)
 
-if(BUILD_EXECUTABLES)
+if(BUILD_EXECUTABLES OR BUILD_CACHE_EXPORTER)
   include(cmake/Open3DSetup.cmake)
+endif()
+
+if(BUILD_EXECUTABLES)
   add_executable(parte parte.cpp)
   add_executable(parte-benchmark benchmark.cpp)
 
@@ -43,4 +47,8 @@ endif()
 
 if(BUILD_PYTHON_MODULE)
   add_subdirectory(python)
+endif()
+
+if(BUILD_CACHE_EXPORTER)
+  add_subdirectory(website/cache)
 endif()

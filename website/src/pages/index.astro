@@ -1,0 +1,198 @@
+---
+import Icon from "../components/Icon.astro";
+import Page from "../layouts/Page.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import VideoDialog from "../components/VideoDialog.astro";
+import MethodViewer from "../components/MethodViewer.astro";
+import SuccessCriterion from "../components/SuccessCriterion.astro";
+import {
+  benchmarks,
+  citation,
+  comparisonDatasets,
+  paper,
+  registrationComparisons,
+  resultHighlights,
+} from "../data/site";
+
+---
+
+<Page>
+  <div class="page-shell">
+    <SiteHeader />
+
+    <main>
+      <section class="hero" aria-labelledby="paper-title">
+        <div class="hero-copy">
+          <h1 id="paper-title">
+            <span>PARTE: Plane-Assisted Robust Transformation Estimation</span>
+            <small>for Point Cloud Registration</small>
+          </h1>
+          <div class="paper-byline">
+            <p class="paper-authors">
+              {paper.authors.map(author => <span>{author.name}<sup>{author.affiliation}</sup></span>)}
+            </p>
+            <div class="paper-affiliations">
+              {paper.affiliations.map(affiliation => <p><sup>{affiliation.id}</sup> {affiliation.name}</p>)}
+            </div>
+          </div>
+          <div class="publication-links" aria-label="Publication resources">
+            <a class="publication-link publication-link-primary" href={paper.links.paper}><Icon name="arxiv" /> Paper</a>
+            <a class="publication-link" href={paper.links.code}><Icon name="github" /> Code</a>
+            <button class="publication-link" type="button" data-datasets-open aria-haspopup="dialog" aria-controls="datasets-dialog">
+              <Icon name="datasets" /> Datasets
+            </button>
+            <VideoDialog src={paper.links.video} />
+          </div>
+        </div>
+        <section class="abstract-section" id="abstract" aria-labelledby="abstract-title">
+          <h2 id="abstract-title">Abstract</h2>
+          <p>
+            Global point-cloud registration remains challenging when limited overlap,
+            repetitive geometry, and sensor noise produce correspondence sets dominated
+            by outliers. Planar regions are particularly difficult for conventional point
+            descriptors and are therefore often suppressed or discarded before matching.
+            PARTE instead represents planar structure as complementary registration
+            evidence using Plane Context Histograms, and combines candidate point and
+            plane correspondences in a confidence-weighted compatibility graph for joint
+            outlier rejection and rigid transformation estimation. Evaluation covers
+            8,097 pairs from six indoor and outdoor benchmarks spanning dense RGB-D and
+            sparse LiDAR measurements.
+          </p>
+        </section>
+      </section>
+
+      <section class="section publication-teaser" id="pipeline" aria-labelledby="pipeline-title">
+        <div class="section-heading compact">
+          <p class="eyebrow">Pipeline</p>
+          <h2 id="pipeline-title">Explore the complete PARTE registration pipeline.</h2>
+        </div>
+        <p class="pipeline-intro">
+          Select any dataset, sequence, and pair from the complete evaluation
+          set. Use the interactive visualizer below to examine each stage of
+          registration.
+        </p>
+        <MethodViewer />
+      </section>
+
+      <section class="section results-section" id="results">
+        <div class="section-heading compact">
+          <p class="eyebrow">Evaluation</p>
+          <h2>Evaluation across dense RGB-D and sparse LiDAR benchmarks.</h2>
+        </div>
+        <p class="results-intro">
+          The evaluation contains 8,097 registration pairs from six indoor and
+          outdoor datasets. The comparison below uses the same evaluation
+          criteria and end-to-end timing policy as the paper.
+        </p>
+
+        <div class="result-highlights" aria-label="Selected PARTE results">
+          {resultHighlights.map((highlight) => (
+            <article>
+              <span>{highlight.context}</span>
+              <strong>{highlight.value}</strong>
+              <b>{highlight.label}</b>
+              <p>{highlight.note}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="table-block comparison-table-block">
+          <div class="table-scroll">
+            <table class="comparison-table">
+              <caption>
+                <span>Registration comparison</span>
+                <strong>Success rate and end-to-end runtime</strong>
+                <small>Each cell reports success rate (%) above mean runtime (ms).</small>
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Method</th>
+                  {comparisonDatasets.map((dataset) => (
+                    <th scope="col">{dataset}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {registrationComparisons.map((row) => (
+                  <tr class:list={[{ "comparison-ours": "ours" in row && row.ours }]}>
+                    <th scope="row">
+                      <strong>{row.method}{"iterationsPower" in row && <>-10<sup>{row.iterationsPower}</sup></>}</strong>
+                      <small>{row.family}</small>
+                    </th>
+                    {row.results.map((result) => (
+                      <td>
+                        <strong class:list={[
+                          "rank" in result && `rank-${result.rank}`,
+                        ]}>
+                          {result.success ?? "N/A"}
+                        </strong>
+                        <small>{result.runtime === null ? "N/A" : `${result.runtime} ms`}</small>
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div class="comparison-notes">
+            <p><strong>Bold</strong> and <u>underlined</u> values indicate the best and second-best success rates in the complete paper tables.</p>
+          </div>
+        </div>
+
+        <div class="table-block protocol-table-block">
+          <div class="table-scroll">
+            <table class="benchmark-table">
+              <caption>
+                <span>Evaluation protocol</span>
+                <strong>Benchmark datasets and success criteria</strong>
+                <small>Point counts are measured after voxel downsampling.</small>
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Dataset</th>
+                  <th scope="col">Sensor</th>
+                  <th scope="col">Scenes</th>
+                  <th scope="col">Pairs</th>
+                  <th scope="col"><i>v</i></th>
+                  <th scope="col">Pts / scan</th>
+                  <th scope="col">Planes / scan</th>
+                  <th scope="col">Success criterion</th>
+                </tr>
+              </thead>
+              <tbody>
+                {benchmarks.map((row) => (
+                  <tr>
+                    <th scope="row">{row.dataset}</th>
+                    <td>{row.sensor}</td>
+                    <td>{row.scenes}</td>
+                    <td>{row.pairs}</td>
+                    <td>{row.voxel}</td>
+                    <td>{row.points}</td>
+                    <td>{row.planes}</td>
+                    <td><SuccessCriterion {...row.criterion} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section citation-section" id="citation" aria-labelledby="citation-title">
+        <div class="section-heading compact"><h2 id="citation-title">Citation</h2></div>
+        <p>If you use this work, please cite the paper:</p>
+        <pre class="citation-code" tabindex="0" aria-label="BibTeX citation"><code>{citation}</code></pre>
+      </section>
+    </main>
+
+    <footer>
+      <span>Website content © 2026 ARIA Lab.</span>
+      <span>Code licensed under the <a href={paper.links.license}>PolyForm Noncommercial License 1.0.0</a>.</span>
+    </footer>
+  </div>
+</Page>
+
+<style>
+  .citation-code { margin: 18px 0 0; padding: 22px 24px; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: .78rem; line-height: 1.7; }
+  .citation-code code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+</style>
