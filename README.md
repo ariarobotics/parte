@@ -3,6 +3,25 @@
 </h1>
 
 # Plane-Assisted Robust Transformation Estimation
+
+<p align="center">
+  Abolfazl Babanazari<sup>1</sup>, Carson Cramer<sup>1</sup>, Tyler Summers<sup>2</sup>, Carlos Nieto<sup>3</sup>, Kaveh Fathian<sup>1</sup>
+</p>
+
+<p align="center">
+  <sup>1</sup> Department of Computer Science, Colorado School of Mines<br>
+  <sup>2</sup> Department of Mechanical Engineering, University of Texas at Dallas<br>
+  <sup>3</sup> U.S. Army Combat Capabilities Development Command, Army Research Laboratory
+</p>
+
+<p align="center">
+  <a href="https://arxiv.org/abs/2609.25375">[Paper]</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://pub-c634e388f4154ed6a42ed6fb800cf184.r2.dev/media/parte_video.mp4">[Video]</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://ariarobotics.github.io/parte/">[Project Website]</a>
+</p>
+
 C++ implementation and Python bindings for Plane-Assisted Robust Transformation Estimation (PARTE).
 
 <p align="center">
@@ -97,3 +116,22 @@ build/parte-benchmark datasets/additional.txt results/additional
 
 The `results/` directory will contain the estimated transformation of each pair in `parte.log` alongside a summary under `summary.txt`.
 
+## License
+
+PARTE is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+
+## Citation
+
+If you use this work, please cite the paper:
+
+```bibtex
+@misc{parte2026,
+  title         = {{PARTE}: Plane-Assisted Robust Transformation Estimation for Point Cloud Registration},
+  author        = {Abolfazl Babanazari and Carson Cramer and Tyler Summers and Carlos Nieto and Kaveh Fathian},
+  year          = {2026},
+  eprint        = {2609.25375},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2609.25375}
+}
+```
