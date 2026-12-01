@@ -2,7 +2,19 @@
   <img src="assets/PARTE.svg" alt="PARTE" width="320"><br>
 </h1>
 
-# Plane-Assisted Robust Transformation Estimation
+<h3 align="center">
+  Plane-Assisted Robust Transformation Estimation
+</h3>
+
+<p align="center">
+  <a href="https://ariarobotics.github.io/parte/">[Website]</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://pub-c634e388f4154ed6a42ed6fb800cf184.r2.dev/media/parte_video.mp4">[Video]</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://arxiv.org/abs/2609.25375">[ArXiv]</a>
+</p>
+
+<hr>
 
 <p align="center">
   Abolfazl Babanazari<sup>1</sup>, Carson Cramer<sup>1</sup>, Tyler Summers<sup>2</sup>, Carlos Nieto<sup>3</sup>, Kaveh Fathian<sup>1</sup>
@@ -12,14 +24,6 @@
   <sup>1</sup> Department of Computer Science, Colorado School of Mines<br>
   <sup>2</sup> Department of Mechanical Engineering, University of Texas at Dallas<br>
   <sup>3</sup> U.S. Army Combat Capabilities Development Command, Army Research Laboratory
-</p>
-
-<p align="center">
-  <a href="https://arxiv.org/abs/2609.25375">[Paper]</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://pub-c634e388f4154ed6a42ed6fb800cf184.r2.dev/media/parte_video.mp4">[Video]</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://ariarobotics.github.io/parte/">[Project Website]</a>
 </p>
 
 C++ implementation and Python bindings for Plane-Assisted Robust Transformation Estimation (PARTE).
